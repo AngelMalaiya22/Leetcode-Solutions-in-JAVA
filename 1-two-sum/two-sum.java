@@ -1,18 +1,15 @@
-class Solution 
-{
-    public int[] twoSum(int[] nums, int target) 
-    {
-        int arrayLength                                                                   = nums.length;
-        for(int i=0;i<arrayLength;i++)
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        for(int i=0; i<nums.length; i++)
         {
-            for(int j=i+1;j<arrayLength;j++)
+            for(int j=i+1; j<nums.length; j++)
             {
-                if((nums[i]+nums[j])==target)
+                if((nums[i]+nums[j]) == target)
                 {
-                    return new int[]{i, j};
+                    return new int[] {i,j};
                 }
             }
         }
-        return new int[]{};
+        return new int[]{-1, -1};
     }
 }
