@@ -1,6 +1,6 @@
 <h2><a href="https://leetcode.com/problems/sum-of-subarray-extremum-ratios-i">Sum of Subarray Extremum Ratios I</a></h2> <img src='https://img.shields.io/badge/Difficulty-Easy-brightgreen' alt='Difficulty: Easy' /><hr><p>You are given an integer array <code>nums</code>.</p>
 
-<p>For a <strong>subarray</strong>, let:</p>
+<p>For a <strong><span data-keyword="subarray-nonempty">subarray</span></strong>, let:</p>
 
 <ul>
 	<li><code>mx</code> be the <strong>maximum</strong> value of the subarray.</li>
@@ -12,8 +12,6 @@
 <p>Return the sum of the <strong>extremum ratios</strong> of all subarrays of <code>nums</code>.</p>
 
 <p>Answers within <code>10<sup>-5</sup></code> of the actual answer will be accepted. Standard 64-bit floating-point types, such as <code>double</code> in C++ and Java, <code>Number</code> in JavaScript, and <code>float</code> in Python, provide sufficient precision to meet this tolerance.</p>
-
-<p>A <strong>subarray</strong> is a contiguous, non-empty sequence of elements within an array.</p>
 
 <p>&nbsp;</p>
 <p><strong class="example">Example 1:</strong></p>
