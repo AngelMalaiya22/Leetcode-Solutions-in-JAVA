@@ -1,29 +1,36 @@
 class Solution {
     public void sortColors(int[] nums) {
-        int zero = 0, one = 0, two = 0;
+        mergeSort(nums, 0, nums.length - 1);
+    }
 
-        for (int i = 0; i < nums.length; i++) 
-        {
-            if (nums[i] == 0) 
-                zero++;
-            else if (nums[i] == 1) 
-                one++;
-            else if (nums[i] == 2) 
-                two++;
+    private void mergeSort(int[] nums, int left, int right) {
+        if (left >= right) {
+            return;
+        }
+        int mid = left + (right - left) / 2;
+        mergeSort(nums, left, mid);
+        mergeSort(nums, mid + 1, right);
+        merge(nums, left, mid, right);
+    }
+
+    private void merge(int[] nums, int left, int mid, int right) {
+        int[] temp = new int[right - left + 1];
+        int i = left, j = mid + 1, k = 0;
+
+        while (i <= mid && j <= right) {
+            if (nums[i] <= nums[j]) {
+                temp[k++] = nums[i++];
+            } else {
+                temp[k++] = nums[j++];
+            }
+        }
+        while (i <= mid) {
+            temp[k++] = nums[i++];
+        }
+        while (j <= right) {
+            temp[k++] = nums[j++];
         }
 
-        int index = 0;
-        while (zero-- > 0) 
-        {
-            nums[index++] = 0;
-        }
-        while (one-- > 0) 
-        {
-            nums[index++] = 1;
-        }
-        while (two-- > 0) 
-        {
-            nums[index++] = 2;
-        }
+        System.arraycopy(temp, 0, nums, left, temp.length);
     }
 }
