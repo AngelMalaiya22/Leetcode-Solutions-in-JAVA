@@ -1,44 +1,27 @@
-import java.util.HashSet;
 class Solution 
 {
     public int[] intersection(int[] nums1, int[] nums2) 
     {
-        
-        Set<Integer>set1=new HashSet<>();
-        Set<Integer>set2=new HashSet<>();
-        Set<Integer>resultSet=new HashSet<>();
-
-        for (int i : nums1) {
-            set1.add(i);
-        }
-
-        for (int i : nums2) {
-            set2.add(i);
-        }
-
-        for (int i : set1) 
+        ArrayList<Integer> list = new ArrayList<>();
+        HashSet<Integer> set1 = new HashSet<>();
+        HashSet<Integer> set2 = new HashSet<>();
+        for(int num: nums1)
         {
-            if (set2.contains(i)) {
-                resultSet.add(i);
+            set1.add(num);
+        }
+        for(int num: nums2)
+        {
+            set2.add(num);
+        }
+
+        for (int num : set1) 
+        {
+            if (set2.contains(num)) 
+            {
+                list.add(num);
             }
         }
-        
-        /*int[] result = resultSet.stream().mapToInt(Integer::intValue).toArray();
-        return result;*/
-
-        /*
-        // retainAll()- Keeps only elements in set1 that are ALSO present in set2
-        set1.retainAll(set2);   
-        return set1.stream().mapToInt(Integer::intValue).toArray();
-        */
-
-        int[] result = new int[resultSet.size()];
-        int i = 0;
-        for (int num : resultSet) {
-            result[i++] = num;
-        }
-
+        int[] result = list.stream().mapToInt(Integer::intValue).toArray();
         return result;
     }
 }
-
