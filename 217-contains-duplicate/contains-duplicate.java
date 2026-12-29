@@ -1,10 +1,18 @@
-import java.util.Arrays;
+import java.util.HashMap;
+class Solution 
+{
+    public boolean containsDuplicate(int[] nums) 
+    {
+        HashMap<Integer, Integer> map= new HashMap<>();
+        for (int num : nums) 
+        {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
 
-class Solution {
-    public boolean containsDuplicate(int[] nums) {
-        Arrays.sort(nums);
-        for (int i = 0; i < nums.length - 1; i++) {
-            if (nums[i] == nums[i + 1]) {
+        for (Integer key : map.keySet()) 
+        {
+            if(map.get(key) >1)
+            {
                 return true;
             }
         }
